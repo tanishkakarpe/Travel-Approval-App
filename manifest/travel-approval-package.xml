@@ -1,0 +1,94 @@
+
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+
+    <!-- Travel Approval Objects -->
+    <types>
+        <members>Travel_Approval__c</members>
+        <members>Department__c</members>
+        <members>Expense_Item__c</members>
+        <name>CustomObject</name>
+    </types>
+
+    <!-- Travel Approval Fields -->
+    <types>
+        <members>Travel_Approval__c.Department__c</members>
+        <members>Travel_Approval__c.Destination_State__c</members>
+        <members>Travel_Approval__c.Out_of_State__c</members>
+        <members>Travel_Approval__c.Purpose_of_Trip__c</members>
+        <members>Travel_Approval__c.Status_Indicator__c</members>
+        <members>Travel_Approval__c.Status__c</members>
+        <members>Travel_Approval__c.Total_Expenses__c</members>
+        <members>Travel_Approval__c.Trip_End_Date__c</members>
+        <members>Travel_Approval__c.Trip_Start_Date__c</members>
+        <members>Department__c.Department_code__c</members>
+        <members>Expense_Item__c.Amount__c</members>
+        <members>Expense_Item__c.Expense_Type__c</members>
+        <members>Expense_Item__c.Travel_Approval__c</members>
+        <name>CustomField</name>
+    </types>
+
+    <!-- Flow -->
+    <types>
+        <members>Out_of_State_Travel_Flag</members>
+        <name>Flow</name>
+    </types>
+
+    <!-- Approval Process -->
+    <types>
+        <members>Travel_Approval__c.Travel_Approval_Request</members>
+        <name>ApprovalProcess</name>
+    </types>
+
+    <!-- Validation Rule -->
+    <types>
+        <members>Travel_Approval__c.Trip_end_date_after_start_date</members>
+        <name>ValidationRule</name>
+    </types>
+
+    <!-- Lightning App -->
+    <types>
+        <members>Travel_App</members>
+        <name>CustomApplication</name>
+    </types>
+
+    <!-- Page Layouts -->
+    <types>
+        <members>Travel_Approval__c-Travel Approval Layout</members>
+        <members>Department__c-Department Layout</members>
+        <members>Expense_Item__c-Expense Item Layout</members>
+        <name>Layout</name>
+    </types>
+
+    <!-- Lightning Pages and Utility Bar -->
+    <types>
+        <members>Travel_Approval_Record_Page</members>
+        <members>Travel_Approval_Record_Page1</members>
+        <members>Travel_Approval_Record_Page2</members>
+        <members>Travel_App_UtilityBar</members>
+        <name>FlexiPage</name>
+    </types>
+
+    <!-- Tabs -->
+    <types>
+        <members>Travel_Approval__c</members>
+        <members>Department__c</members>
+        <name>CustomTab</name>
+    </types>
+
+    <!-- List Views -->
+    <types>
+        <members>Travel_Approval__c.All</members>
+        <members>Travel_Approval__c.Open_Out_of_State_Travel_Requests</members>
+        <members>Department__c.All</members>
+        <name>ListView</name>
+    </types>
+
+    <!-- Reports -->
+    <types>
+        <members>unfiled$public/Travel_Requests_by_Department_5dD</members>
+        <members>unfiled$public/Travel_Requests_by_Month_mCj</members>
+        <name>Report</name>
+    </types>
+
+    <version>68.0</version>
+</Package>
