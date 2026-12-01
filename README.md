@@ -1,6 +1,4 @@
 
-![Travel Approval Dashboard](Screenshot/DashBoard.png)
-
 # Salesforce Travel Approval Application
 
 A Salesforce-based Travel Approval Application designed to simplify employee travel requests, expense tracking, and manager approval workflows.
