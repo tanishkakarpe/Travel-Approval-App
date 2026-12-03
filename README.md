@@ -1,161 +1,298 @@
+# Travel Approval Management System
 
-# Salesforce Travel Approval Application
-
-A Salesforce-based Travel Approval Application designed to simplify employee travel requests, expense tracking, and manager approval workflows.
-
-This project demonstrates Salesforce administration, declarative automation, custom object relationships, approval processes, and reporting capabilities.
+A Salesforce-based Travel Approval Management System designed to manage employee travel requests, approval workflows, and travel expenses. The application also integrates an external currency exchange API to automatically convert expenses into Indian Rupees (INR).
 
 ## Project Overview
 
-The Travel Approval Application helps organizations manage employee travel requests in a structured way. Employees can submit travel requests with trip details and expenses, while managers can review and approve or reject requests through an approval process.
+The application helps organizations manage the complete travel approval process, from submitting travel requests to tracking approval status and recording expenses.
+
+It combines Salesforce Administration, Apex Development, and REST API Integration.
 
 ## Key Features
 
-- **Travel Request Management:** Create and manage employee travel requests.
-- **Custom Objects:** Custom objects for Travel Approval, Department, and Expense Item.
-- **Record-Triggered Flow:** Automatically identifies whether a trip is out of state.
-- **Approval Process:** Supports manager approval and rejection of travel requests.
-- **Validation Rules:** Prevents invalid travel dates, such as an end date earlier than the start date.
-- **Expense Tracking:** Maintains expense details associated with travel requests.
-- **Custom Reports:** Generates travel request reports by department and month.
-- **Dashboards:** Provides a visual summary of travel-related information.
-- **Lightning App:** User-friendly interface for managing travel approvals.
+### 1. Travel Request Management
+- Create and manage employee travel requests.
+- Maintain travel purpose, department, destination, and trip dates.
+- Track travel request status.
 
-## Salesforce Components Used
+### 2. Automated Travel Approval
+- Salesforce Approval Process for travel requests.
+- Track approval history.
+- Manage approval status.
 
-| Component | Purpose |
-|---|---|
-| Custom Objects | Store travel, department, and expense data |
-| Custom Fields | Capture travel and expense details |
-| Record-Triggered Flow | Automate out-of-state identification |
-| Approval Process | Manage approval workflows |
-| Validation Rules | Maintain data accuracy |
-| Page Layouts | Organize record details |
-| Lightning Record Pages | Customize the user interface |
-| Reports | Analyze travel requests |
-| Dashboards | Visualize travel information |
+### 3. Expense Management
+- Create expense records linked to travel approvals.
+- Record expense type, original amount, and currency.
+- Maintain exchange rate and conversion date.
+- Automatically calculate the equivalent expense amount in INR.
+
+### 4. Currency Exchange API Integration
+- Integrated the Frankfurter API using Apex HTTP Callouts.
+- Retrieve live exchange rates for supported currencies.
+- Convert USD, EUR, and GBP expenses into INR.
+- Store the exchange rate, converted amount, and conversion date.
+- Used Queueable Apex to perform asynchronous callouts for non-INR expenses.
+
+### 5. Automation and Validation
+- Record-triggered Flow to identify out-of-state travel.
+- Validation rule to ensure the trip end date is after the start date.
+- Apex trigger to handle expense currency conversion.
+
+### 6. Reports and Dashboards
+- Travel Requests by Department.
+- Travel Requests by Month.
+- Dashboard to monitor travel request information.
 
 ## Technologies Used
 
-- Salesforce Platform
-- Salesforce Lightning Experience
-- Salesforce Flow Builder
-- Salesforce Approval Processes
-- Salesforce Object Manager
-- Salesforce Reports and Dashboards
-- Salesforce CLI
-- Visual Studio Code
-- Git and GitHub
-- XML Metadata
+| Category | Technologies |
+|---|---|
+| CRM Platform | Salesforce |
+| Administration | Custom Objects, Fields, Page Layouts, Flow Builder |
+| Development | Apex Classes, Apex Triggers |
+| Asynchronous Processing | Queueable Apex |
+| Query Language | SOQL |
+| Integration | REST API, HTTP Callouts, JSON |
+| External API | Frankfurter API |
+| Version Control | Git and GitHub |
+| Development Tools | Salesforce CLI, VS Code |
 
-## Custom Objects
+## Apex Components
 
-1. **Travel Approval (`Travel_Approval__c`)** – Stores employee travel request details.
-2. **Department (`Department__c`)** – Maintains department information.
-3. **Expense Item (`Expense_Item__c`)** – Stores expenses related to travel requests.
+| Component | Purpose |
+|---|---|
+| CurrencyExchangeService | Retrieves exchange rates and performs currency conversion |
+| ExpenseCurrencyConversionJob | Performs asynchronous currency conversion and updates expense records |
+| ExpenseItemTrigger | Handles expense conversion when expense records are created or updated |
+
+## Currency Conversion Workflow
+
+1. User creates an Expense Item.
+2. User enters the original expense amount.
+3. User selects the expense currency.
+4. The Apex trigger identifies the currency and processes the conversion.
+5. For non-INR currencies, Queueable Apex performs an HTTP callout to the Frankfurter API.
+6. The exchange rate is retrieved and the amount is converted into INR.
+7. The converted amount, exchange rate, and conversion date are saved in Salesforce.
+
+**API Endpoint Example:**
+
+`https://api.frankfurter.dev/v2/rate/usd/inr`
 
 ## Project Screenshots
 
-### Dashboard
-![Travel Approval Dashboard](Screenshot/DashBoard.png)
+### Travel Approval Dashboard
+![Dashboard](Screenshot/DashBoard.png)
 
 ### Travel Request Details
 ![Travel Request Details](Screenshot/Details%20of%20approval%20request.png)
 
 ### Add Expense
-![Add Expense](Screenshot/Add%20expense.png)
+![Add Expense](Screenshot/Add%20Expense.png)
 
 ### Approval History and Expense Items
-![Approval History and Expense Items](Screenshot/Approval%20History%20%2Cexpense%20item.png)
+![Approval History](Screenshot/Approval%20History%20%2Cexpense%20item.png)
 
 ### Flow Automation
-![Out of State Travel Flow](Screenshot/Flow.png)
+![Flow](Screenshot/Flow.png)
 
 ### List View
-![Travel Approval List View](Screenshot/List%20View.png)
+![List View](Screenshot/List%20View.png)
 
 ### Reports
-**Travel Requests by Month**
+![Travel Requests by Department](Screenshot/Travel%20Request%20by%20Department.png)
 
 ![Travel Requests by Month](Screenshot/Report%20Travel%20request%20by%20month.png)
-
-**Travel Requests by Department**
-
-![Travel Requests by Department](Screenshot/Travel%20Request%20by%20Department.png)
 
 ### Schema Builder
 ![Schema Builder](Screenshot/Scehma%20builder.png)
 
 ### Validation Rule
-![Date Validation Rule](Screenshot/Validation%20Date.png)
+![Validation Rule](Screenshot/Validation%20Date.png)
 
-## Project Setup and Deployment
+## Salesforce Deployment
 
-### Prerequisites
-- Salesforce Developer Edition Org
-- Salesforce CLI
-- Visual Studio Code
-- Git
+This project uses Salesforce DX structure.
 
-### Steps
-
-**1. Clone the repository**
-
-```bash
-git clone https://github.com/tanishkakarpe/Travel-Approval-App.git
-```
-
-**2. Navigate to the project folder**
-
-```bash
-cd Travel-Approval-App
-```
-
-**3. Authenticate your Salesforce org**
-
-```bash
-sf org login web --instance-url https://login.salesforce.com --alias TravelApp
-```
-
-**4. Retrieve metadata from Salesforce**
+To retrieve metadata:
 
 ```bash
 sf project retrieve start --manifest manifest/travel-approval-package.xml --target-org TravelApp
 ```
 
-**5. Deploy metadata to your Salesforce org**
+To deploy metadata to a connected Salesforce org:
 
 ```bash
 sf project deploy start --manifest manifest/travel-approval-package.xml --target-org TravelApp
 ```
 
-## What I Learned
+## Learning Outcomes
 
-Through this project, I gained practical experience in:
-
-- Salesforce custom object and field creation.
-- Establishing relationships between custom objects.
-- Building record-triggered flows.
-- Configuring approval processes.
-- Creating validation rules.
-- Designing page layouts and Lightning record pages.
-- Developing reports and dashboards.
-- Using Salesforce CLI for metadata retrieval and deployment.
-- Managing project versions using Git and GitHub.
+- Hands-on experience with Salesforce Administration.
+- Developed Apex classes and triggers.
+- Implemented asynchronous processing using Queueable Apex.
+- Integrated an external REST API with Salesforce.
+- Worked with Salesforce Flows and Approval Processes.
+- Managed project source code using Git and GitHub.
 
 ## Future Enhancements
 
-- Implement Apex triggers for additional business logic.
-- Add automated email notifications for approval and rejection.
-- Integrate with an external expense management system.
-- Enhance reporting with additional analytics.
-
-## Author
-
-**Tanishka Karpe**
-
-GitHub: [tanishkakarpe](https://github.com/tanishkakarpe)
+- Add automated email notifications for travel approvals.
+- Improve expense reporting and analytics.
+- Add automated test coverage for Apex classes and triggers.
 
 ---
 
-⭐ If you find this project useful, feel free to explore the repository and share your feedback.
+**Project:** Travel Approval Management System  
+**Platform:** Salesforce  
+**Developer:** Tanishka Karpe  
+**GitHub:** https://github.com/tanishkakarpe/Travel-Approval-App
+# Travel Approval Management System
+
+A Salesforce-based Travel Approval Management System designed to manage employee travel requests, approval workflows, and travel expenses. The application also integrates an external currency exchange API to automatically convert expenses into Indian Rupees (INR).
+
+## Project Overview
+
+The application helps organizations manage the complete travel approval process, from submitting travel requests to tracking approval status and recording expenses.
+
+It combines Salesforce Administration, Apex Development, and REST API Integration.
+
+## Key Features
+
+### 1. Travel Request Management
+- Create and manage employee travel requests.
+- Maintain travel purpose, department, destination, and trip dates.
+- Track travel request status.
+
+### 2. Automated Travel Approval
+- Salesforce Approval Process for travel requests.
+- Track approval history.
+- Manage approval status.
+
+### 3. Expense Management
+- Create expense records linked to travel approvals.
+- Record expense type, original amount, and currency.
+- Maintain exchange rate and conversion date.
+- Automatically calculate the equivalent expense amount in INR.
+
+### 4. Currency Exchange API Integration
+- Integrated the Frankfurter API using Apex HTTP Callouts.
+- Retrieve live exchange rates for supported currencies.
+- Convert USD, EUR, and GBP expenses into INR.
+- Store the exchange rate, converted amount, and conversion date.
+- Used Queueable Apex to perform asynchronous callouts for non-INR expenses.
+
+### 5. Automation and Validation
+- Record-triggered Flow to identify out-of-state travel.
+- Validation rule to ensure the trip end date is after the start date.
+- Apex trigger to handle expense currency conversion.
+
+### 6. Reports and Dashboards
+- Travel Requests by Department.
+- Travel Requests by Month.
+- Dashboard to monitor travel request information.
+
+## Technologies Used
+
+| Category | Technologies |
+|---|---|
+| CRM Platform | Salesforce |
+| Administration | Custom Objects, Fields, Page Layouts, Flow Builder |
+| Development | Apex Classes, Apex Triggers |
+| Asynchronous Processing | Queueable Apex |
+| Query Language | SOQL |
+| Integration | REST API, HTTP Callouts, JSON |
+| External API | Frankfurter API |
+| Version Control | Git and GitHub |
+| Development Tools | Salesforce CLI, VS Code |
+
+## Apex Components
+
+| Component | Purpose |
+|---|---|
+| CurrencyExchangeService | Retrieves exchange rates and performs currency conversion |
+| ExpenseCurrencyConversionJob | Performs asynchronous currency conversion and updates expense records |
+| ExpenseItemTrigger | Handles expense conversion when expense records are created or updated |
+
+## Currency Conversion Workflow
+
+1. User creates an Expense Item.
+2. User enters the original expense amount.
+3. User selects the expense currency.
+4. The Apex trigger identifies the currency and processes the conversion.
+5. For non-INR currencies, Queueable Apex performs an HTTP callout to the Frankfurter API.
+6. The exchange rate is retrieved and the amount is converted into INR.
+7. The converted amount, exchange rate, and conversion date are saved in Salesforce.
+
+**API Endpoint Example:**
+
+`https://api.frankfurter.dev/v2/rate/usd/inr`
+
+## Project Screenshots
+
+### Travel Approval Dashboard
+![Dashboard](Screenshot/DashBoard.png)
+
+### Travel Request Details
+![Travel Request Details](Screenshot/Details%20of%20approval%20request.png)
+
+### Add Expense
+![Add Expense](Screenshot/Add%20Expense.png)
+
+### Approval History and Expense Items
+![Approval History](Screenshot/Approval%20History%20%2Cexpense%20item.png)
+
+### Flow Automation
+![Flow](Screenshot/Flow.png)
+
+### List View
+![List View](Screenshot/List%20View.png)
+
+### Reports
+![Travel Requests by Department](Screenshot/Travel%20Request%20by%20Department.png)
+
+![Travel Requests by Month](Screenshot/Report%20Travel%20request%20by%20month.png)
+
+### Schema Builder
+![Schema Builder](Screenshot/Scehma%20builder.png)
+
+### Validation Rule
+![Validation Rule](Screenshot/Validation%20Date.png)
+
+## Salesforce Deployment
+
+This project uses Salesforce DX structure.
+
+To retrieve metadata:
+
+```bash
+sf project retrieve start --manifest manifest/travel-approval-package.xml --target-org TravelApp
+```
+
+To deploy metadata to a connected Salesforce org:
+
+```bash
+sf project deploy start --manifest manifest/travel-approval-package.xml --target-org TravelApp
+```
+
+## Learning Outcomes
+
+- Hands-on experience with Salesforce Administration.
+- Developed Apex classes and triggers.
+- Implemented asynchronous processing using Queueable Apex.
+- Integrated an external REST API with Salesforce.
+- Worked with Salesforce Flows and Approval Processes.
+- Managed project source code using Git and GitHub.
+
+## Future Enhancements
+
+- Add automated email notifications for travel approvals.
+- Improve expense reporting and analytics.
+- Add automated test coverage for Apex classes and triggers.
+
+---
+
+**Project:** Travel Approval Management System  
+**Platform:** Salesforce  
+**Developer:** Tanishka Karpe  
+**GitHub:** https://github.com/tanishkakarpe/Travel-Approval-App
