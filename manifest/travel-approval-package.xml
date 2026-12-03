@@ -91,4 +91,34 @@
     </types>
 
     <version>68.0</version>
+
+    <!-- Currency Conversion Fields -->
+    <types>
+        <members>Expense_Item__c.Expense_Currency__c</members>
+        <members>Expense_Item__c.Exchange_Rate__c</members>
+        <members>Expense_Item__c.Conversion_Date__c</members>
+        <members>Expense_Item__c.Amount_in_INR__c</members>
+        <members>Expense_Item__c.Original_Amount__c</members>
+        <name>CustomField</name>
+    </types>
+
+    <!-- Apex Classes -->
+    <types>
+        <members>CurrencyExchangeService</members>
+        <members>ExpenseCurrencyConversionJob</members>
+        <name>ApexClass</name>
+    </types>
+
+    <!-- Apex Trigger -->
+    <types>
+        <members>ExpenseItemTrigger</members>
+        <name>ApexTrigger</name>
+    </types>
+
+    <!-- External API Remote Site Setting -->
+    <types>
+        <members>Frankfurter_API</members>
+        <name>RemoteSiteSetting</name>
+    </types>
+
 </Package>
