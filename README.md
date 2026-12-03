@@ -88,7 +88,7 @@ It combines Salesforce Administration, Apex Development, and REST API Integratio
 ![Travel Request Details](Screenshot/Details%20of%20approval%20request.png)
 
 ### Add Expense
-![Add Expense](Screenshot/Add%20Expense.png)
+![Add Expense](Screenshot/Add%20expense.png)
 
 ### Approval History and Expense Items
 ![Approval History](Screenshot/Approval%20History%20%2Cexpense%20item.png)
